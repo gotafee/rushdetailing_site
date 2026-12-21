@@ -29,6 +29,8 @@ export const siteConfig = {
         street: 'ул. Новотушинская, 1А',
         fullAddress: 'Москва, ул. Новотушинская, 1А',
         mapAddress: 'Москва, ул. Новотушинская, 1А',
+        phone: '+79340041111',
+        phoneDisplay: '+7 (934) 004-11-11',
       },
     ],
     mapLabel: 'Rush Detailing',

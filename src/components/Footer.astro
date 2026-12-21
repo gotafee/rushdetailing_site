@@ -1,5 +1,18 @@
 ---
 import { siteConfig } from '../data/site';
+
+const contactAddresses = [
+  {
+    fullAddress: siteConfig.location.fullAddress,
+    phone: siteConfig.contacts.phone,
+    phoneDisplay: siteConfig.contacts.phoneDisplay,
+  },
+  ...siteConfig.location.additionalAddresses.map((address) => ({
+    fullAddress: address.fullAddress,
+    phone: address.phone,
+    phoneDisplay: address.phoneDisplay,
+  })),
+];
 ---
 
 <footer class="site-footer">
@@ -24,11 +37,15 @@ import { siteConfig } from '../data/site';
     <div>
       <h2 class="footer-title">Контакты</h2>
       <ul class="footer-list">
-        <li><a href={`tel:${siteConfig.contacts.phone}`}>{siteConfig.contacts.phoneDisplay}</a></li>
         <li><a href={siteConfig.social.telegram} target="_blank" rel="noreferrer">Telegram</a></li>
         <li><a href={siteConfig.social.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></li>
-        <li>{siteConfig.location.fullAddress}</li>
-        {siteConfig.location.additionalAddresses.map((address) => <li>{address.fullAddress}</li>)}
+        {contactAddresses.map((address) => (
+          <li>
+            {address.fullAddress}
+            <br />
+            <a href={`tel:${address.phone}`}>{address.phoneDisplay}</a>
+          </li>
+        ))}
         <li>{siteConfig.location.openingHoursHuman}</li>
       </ul>
     </div>

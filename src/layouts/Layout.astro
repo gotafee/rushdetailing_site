@@ -67,7 +67,10 @@ const orgSchema = {
   image: resolvedImage,
   url: siteConfig.siteUrl,
   email: siteConfig.contacts.email,
-  telephone: siteConfig.contacts.phoneDisplay,
+  telephone: [
+    siteConfig.contacts.phoneDisplay,
+    ...siteConfig.location.additionalAddresses.map((address) => address.phoneDisplay),
+  ],
   priceRange: '$$',
   currenciesAccepted: 'RUB',
   paymentAccepted: 'Cash, Card',
@@ -122,6 +125,13 @@ const orgSchema = {
       areaServed: 'RU-MOW',
       availableLanguage: ['ru'],
     },
+    ...siteConfig.location.additionalAddresses.map((address) => ({
+      '@type': 'ContactPoint',
+      telephone: address.phoneDisplay,
+      contactType: 'customer support',
+      areaServed: 'RU-MOW',
+      availableLanguage: ['ru'],
+    })),
   ],
 };
 
