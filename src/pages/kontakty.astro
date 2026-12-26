@@ -4,11 +4,16 @@ import HeroSection from '../components/HeroSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { siteConfig } from '../data/site';
+
+const addresses = [
+  siteConfig.location.fullAddress,
+  ...siteConfig.location.additionalAddresses.map((address) => address.street),
+].join(' · ');
 ---
 
 <Layout
   title="Контакты Rush Detailing — студия детейлинга в Москве, Строгино"
-  description="Контакты Rush Detailing: Москва, ул. Маршала Катукова, 24А, стр. 1, этаж -1 и ул. Новотушинская, 1А. Каждый день с 10:00 до 21:00. Телефон, Telegram, WhatsApp, карта и запись на детейлинг."
+  description={`Адреса Rush Detailing в Москве. ${addresses}. Телефоны, Telegram, WhatsApp, карта и запись на детейлинг.`}
   pagePath="/kontakty"
   image="/images/hero-kontakty.jpg"
   keywords={[
@@ -25,7 +30,7 @@ import { siteConfig } from '../data/site';
   <HeroSection
     eyebrow="Контакты"
     title="Контакты студии детейлинга Rush Detailing в Москве"
-    description="Записаться и связаться с нами можно по телефону, в Telegram, WhatsApp или через форму на сайте. Студии находятся в Строгино: Москва, ул. Маршала Катукова, 24А, стр. 1, этаж -1 и ул. Новотушинская, 1А."
+    description="Выберите удобный адрес. Записаться можно по телефону, в Telegram, WhatsApp или через форму на сайте."
     image="/images/hero-kontakty.jpg"
     mobileImage="/images/hero-kontakty-mob.jpg"
     compact={true}

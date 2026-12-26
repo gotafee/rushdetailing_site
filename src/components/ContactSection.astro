@@ -3,26 +3,20 @@ import { siteConfig } from '../data/site';
 
 const contactAddresses = [
   {
-    label: 'Адрес',
     fullAddress: siteConfig.location.fullAddress,
     phone: siteConfig.contacts.phone,
     phoneDisplay: siteConfig.contacts.phoneDisplay,
+    yandexMapsUrl: siteConfig.location.yandexMapsUrl,
   },
-  ...siteConfig.location.additionalAddresses.map((address) => ({
-    label: 'Второй адрес',
-    fullAddress: address.fullAddress,
-    phone: address.phone,
-    phoneDisplay: address.phoneDisplay,
-  })),
+  ...siteConfig.location.additionalAddresses,
 ];
 ---
 
-<section class="section">
+<section class="section" id="contact-addresses">
   <div class="container">
     <div class="section-heading">
       <p class="eyebrow">Контакты</p>
-      <h2>Все контакты и адрес студии — в одном месте</h2>
-      <p>Здесь можно быстро найти телефон, мессенджеры, график работы и маршрут до студии, чтобы выбрать удобный способ связи или визита.</p>
+      <h2>Контакты и адреса студий</h2>
     </div>
 
     <div class="contact-section">
@@ -30,11 +24,11 @@ const contactAddresses = [
         <ul class="contact-list contact-list-large">
           <li><strong>Telegram</strong> <a href={siteConfig.social.telegram} target="_blank" rel="noreferrer">@rushdetailing</a></li>
           <li><strong>WhatsApp</strong> <a href={siteConfig.social.whatsapp} target="_blank" rel="noreferrer">Написать в WhatsApp</a></li>
-          {contactAddresses.map((address) => (
+          {contactAddresses.map((address, index) => (
             <li>
-              <strong>{address.label}</strong>
+              <strong>Адрес {index + 1}</strong>
               <span>
-                {address.fullAddress}
+                <a class="contact-map-link" href={address.yandexMapsUrl} target="_blank" rel="noreferrer">{address.fullAddress}</a>
                 <br />
                 <a href={`tel:${address.phone}`}>{address.phoneDisplay}</a>
               </span>
@@ -56,3 +50,13 @@ const contactAddresses = [
     </div>
   </div>
 </section>
+
+<style>
+  #contact-addresses {
+    scroll-margin-top: 80px;
+  }
+
+  .contact-map-link {
+    text-decoration: underline;
+  }
+</style>
